@@ -20,13 +20,13 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.supervisorScope
 
 class TaskRepository : TaskRepositoryInterFace {
-    override  fun getTasks(): Flow<List<TaskDN>>  =
+    override fun getTasks(): Flow<List<TaskDN>>  =
         flow {
         supervisorScope {
             println("start repo")
 //            simulate remote request
             val updateList = async {
-                delay(5000)
+                delay(500)
                 DB.addTask(TaskEntity(
                         id = 0,
                         title = "Learn android",
